@@ -55,9 +55,6 @@ export const DEFAULT_MAJOR_LEAGUES: readonly string[] = [
   "SPAGNA: LaLiga",
   "SPAGNA: LaLiga2",
   "SPAGNA: Copa del Rey",
-  // Svizzera
-  "SVIZZERA: Super League",
-  "SVIZZERA: Coppa di Svizzera",
   // Turchia
   "TURCHIA: 1. Lig",
   // UEFA / internazionali (verificato: prefisso EUROPA, non MONDO)

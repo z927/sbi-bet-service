@@ -57,7 +57,6 @@ const LEAGUE_MAP: Record<string, LeagueHint> = {
   "ROMANIA: Superliga": { country: "Romania", name: "Liga I" },
   "SCOZIA: Premiership": { country: "Scotland", name: "Premiership" },
   "SERBIA: Super Liga": { country: "Serbia", name: "Super Liga" },
-  "SVIZZERA: Super League": { country: "Switzerland", name: "Super League" },
   "TURCHIA: Super Lig": { country: "Turkey", name: "Süper Lig" },
   "IRLANDA: Premier Division": { country: "Ireland", name: "Premier Division" },
   "EUROPA: Champions League": { country: "World", name: "UEFA Champions League" },
