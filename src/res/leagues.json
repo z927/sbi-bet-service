@@ -288,15 +288,6 @@
     "countryFlag": "https://media.api-sports.io/flags/es.svg"
   },
   {
-    "leagueId": 209,
-    "direttaLeagueId": "lABoK0Iq",
-    "name": "Schweizer Cup",
-    "type": "Cup",
-    "logo": "https://media.api-sports.io/football/leagues/209.png",
-    "countryName": "Switzerland",
-    "countryFlag": "https://media.api-sports.io/flags/ch.svg"
-  },
-  {
     "leagueId": 2,
     "direttaLeagueId": "xGrwqq16",
     "name": "UEFA Champions League",
