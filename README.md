@@ -405,8 +405,6 @@ Lista delle leghe maggiori monitorate di default (da `src/services/strategies/ma
 - [ ] SPAGNA: Copa del Rey
 
 ### Svizzera
-- [X] SVIZZERA: Super League
-- [ ] SVIZZERA: Coppa di Svizzera
 
 ### Turchia
 - [X] TURCHIA: Super Lig

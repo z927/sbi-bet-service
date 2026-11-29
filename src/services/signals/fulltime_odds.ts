@@ -6,9 +6,6 @@ export interface FulltimeGoalOdds {
   over25: number | null;
 }
 
-const FULL_TIME_BET_ID = 36;
-const FULL_TIME_BET_NAME = "Over/Under Line";
-
 const asNumber = (value: unknown): number | null => {
   const n = Number(value);
   return Number.isFinite(n) ? n : null;
@@ -22,13 +19,34 @@ const handicapFromValue = (value: string): number | null => {
   return Number.parseFloat(match[1]!);
 };
 
+const betPriority = (bet: unknown): number => {
+  const betId = (bet as { id?: unknown }).id;
+  const betName = String((bet as { name?: string }).name ?? "");
+  if (
+    (betId !== undefined && betId !== null && Number(betId) === 25) ||
+    betName === "Match Goals"
+  ) {
+    return 0;
+  }
+  if (
+    (betId !== undefined && betId !== null && Number(betId) === 36) ||
+    betName === "Over/Under Line"
+  ) {
+    return 1;
+  }
+  return 2;
+};
+
 const findOverUnderOdd = (bets: unknown[], handicap: number): number | null => {
-  for (const bet of bets) {
+  const sortedBets = [...bets].sort((a, b) => betPriority(a) - betPriority(b));
+  for (const bet of sortedBets) {
     const betId = (bet as { id?: unknown }).id;
     const betName = String((bet as { name?: string }).name ?? "");
     const isFullTime =
-      (betId !== undefined && betId !== null && Number(betId) === FULL_TIME_BET_ID) ||
-      betName === FULL_TIME_BET_NAME;
+      (betId !== undefined && betId !== null && Number(betId) === 25) ||
+      betName === "Match Goals" ||
+      (betId !== undefined && betId !== null && Number(betId) === 36) ||
+      betName === "Over/Under Line";
     if (!isFullTime) {
       continue;
     }

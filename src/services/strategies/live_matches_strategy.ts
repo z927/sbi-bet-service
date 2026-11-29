@@ -70,8 +70,7 @@ const OVER_UNDER_LINE_SECOND_HALF_NAME = "Match Goals";
 const OVER_UNDER_LINE_FULL_TIME_ID = 36;
 const OVER_UNDER_LINE_FULL_TIME_NAME = "Over/Under Line";
 
-const SECOND_HALF_ODDS_WINDOW_MIN = 46;
-const SECOND_HALF_ODDS_WINDOW_MAX = 55;
+const HALFTIME_STAGE = 38;
 
 interface OddLookup {
   odd: number | null;
@@ -215,11 +214,8 @@ const runMatch = async (
       await attachLiveOdds(alerts, oddsResolver);
     }
     await dispatchAlerts(alerts, undefined, { match, statistics, fixtureId });
-    if (period === "second_half" && fixtureId != null) {
-      const minute = match.minute == null ? null : Number.parseInt(match.minute, 10);
-      if (minute !== null && minute >= SECOND_HALF_ODDS_WINDOW_MIN && minute <= SECOND_HALF_ODDS_WINDOW_MAX) {
-        await fetchAndSaveFulltimeOdds(fixtureId, match.id);
-      }
+    if (fixtureId != null && match.stage_id === HALFTIME_STAGE) {
+      await fetchAndSaveFulltimeOdds(fixtureId, match.id);
     }
     log.info({ alerts: alerts.length }, "match strategy completed");
     return { statistics, alerts, error: null };

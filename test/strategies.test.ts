@@ -381,7 +381,7 @@ test("strategy resolves second-half live odds from bet id 25 Match Goals (Over 0
       selection: "OVER",
     });
     assert.equal(alert.odds, 1.85);
-    assert.equal(oddsCalls, 2); // alert odds + fulltime over 1.5/2.5 lookup at start of second half
+    assert.equal(oddsCalls, 1); // alert odds only (fulltime lookup only at HT pause)
     assert.equal(telegramCalls, 1);
     assert.match(String(telegramBodies[0]?.text), /💶 Quota live: 1\.85/);
   } finally {
@@ -432,7 +432,7 @@ test("strategy falls back to bet id 36 Over/Under Line when id 25 is missing (se
       selection: "OVER",
     });
     assert.equal(alert.odds, 1.9);
-    assert.equal(oddsCalls, 2); // alert odds + fulltime over 1.5/2.5 lookup at start of second half
+    assert.equal(oddsCalls, 1); // alert odds only (fulltime lookup only at HT pause)
     assert.match(String(telegramBodies[0]?.text), /💶 Quota live: 1\.9/);
   } finally {
     restoreEnv(savedEnv);
