@@ -44,7 +44,8 @@ const httpGet = async (path: string): Promise<unknown> => {
 };
 
 export const listTodayFixtures = async (date: string): Promise<ApiFootballFixture[]> => {
-  const data = (await httpGet(`/fixtures?date=${date}&timezone=Europe/Rome`)) as { response?: ApiFootballFixture[] };
+  const season = process.env.API_FOOTBALL_CURRENT_SEASON ?? "2026";
+  const data = (await httpGet(`/fixtures?date=${date}&season=${season}&timezone=Europe/Rome`)) as { response?: ApiFootballFixture[] };
   return data.response ?? [];
 };
 
